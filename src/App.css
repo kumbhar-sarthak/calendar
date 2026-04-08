@@ -1,0 +1,656 @@
+html,
+body {
+  margin: 0%;
+  padding: 0%;
+  font-family: "Genral Sans", sans-serif;
+  background-color: #f5f5f5;
+  user-select: none;
+}
+
+.hanging {
+  width: 100%;
+  height: 25vw;
+  background-image: url("../image.png");
+  background-size: cover;
+}
+
+.calender-component-container {
+  width: 100%;
+  height: 220vh;
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.calender-component-wrapper {
+  width: 70%;
+  height: 90%;
+  box-shadow:
+    rgba(0, 0, 0, 0.25) 0px 54px 55px,
+    rgba(0, 0, 0, 0.12) 0px -12px 30px,
+    rgba(0, 0, 0, 0.12) 0px 4px 6px,
+    rgba(0, 0, 0, 0.17) 0px 12px 13px,
+    rgba(0, 0, 0, 0.09) 0px -3px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.banner-container {
+  width: 100%;
+  height: 50%;
+  background-color: white;
+  position: relative;
+
+  .month-quote {
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    max-width: 600px;
+    height: auto;
+    color: white;
+    font-size: 3vw;
+    z-index: 10;
+  }
+  .move-buttons {
+    position: absolute;
+    bottom: 5%;
+    right: 15%;
+    z-index: 10;
+    border: 1px solid white;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .move-buttons-2 {
+    position: absolute;
+    bottom: 5%;
+    right: 3%;
+    z-index: 10;
+    border: 1px solid white;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+}
+
+.banner-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.banner {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+}
+
+.imgA {
+  opacity: 1;
+  z-index: 1;
+}
+
+.imgB {
+  opacity: 0;
+  z-index: 0;
+}
+
+.main-calender-box {
+  width: 100%;
+  height: 50%;
+  background-color: white;
+  display: flex;
+
+  .date-show,
+  .month-date-box {
+    width: 50%;
+    height: 100%;
+  }
+
+  .month-year-header {
+    text-align: center;
+    margin: 15px 0px 5px 0px;
+    font-size: 1.5vw;
+    text-transform: uppercase;
+  }
+
+  .date-show {
+    background-color: #ffffff;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+
+    .today-date {
+      width: fit-content;
+      font-size: 15vw;
+      margin: 0%;
+      display: flex;
+      gap: 1vw;
+    }
+
+    .date-box-digit {
+      width: 12vw;
+      height: 15vw;
+      overflow: hidden;
+      position: relative;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .digit {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: end;
+
+      &.second {
+        justify-content: start;
+      }
+    }
+
+    .current {
+      top: 0;
+    }
+
+    .next {
+      top: 100%;
+    }
+
+    .full-date {
+      font-size: 1rem;
+      margin-right: 1rem;
+    }
+
+    .move-left-button {
+      position: absolute;
+      left: 5%;
+      top: 5%;
+      width: 50px;
+      height: 50px;
+      font-size: 2vw;
+      border: 1px solid black;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+
+      &:hover {
+        background: #111111;
+        color: white;
+        transition: all 0.3s ease;
+      }
+    }
+
+    .move-right-button {
+      position: absolute;
+      right: 5%;
+      top: 5%;
+      width: 50px;
+      height: 50px;
+      font-size: 2vw;
+      border: 1px solid black;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+
+      &:hover {
+        background: #111111;
+        color: white;
+        transition: all 0.3s ease;
+      }
+    }
+
+    .util-container {
+      position: absolute;
+      bottom: 5%;
+      left: 5%;
+      width: auto;
+      height: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .make-note {
+      width: 120px;
+      height: 50px;
+      border: 1px solid black;
+      border-radius: 25px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-size: 2vw;
+    }
+
+    .add-emoji {
+      width: 50px;
+      height: 50px;
+      border: 1px solid black;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-size: 2vw;
+    }
+
+    .holiday-util {
+      position: absolute;
+      bottom: 5%;
+      right: 5%;
+      width: 50px;
+      height: 50px;
+      background-color: rgba(0, 128, 0, 0.49);
+      border-radius: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-size: 2vw;
+    }
+  }
+
+  .month-date-box {
+    background-color: white;
+    position: relative;
+
+    .seven-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-template-rows: repeat(1, 1fr);
+      width: 100%;
+      height: 11%;
+      margin-top: 0px;
+
+      .day-name {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.2rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        background-color: #2a2a2a;
+        margin: 20px 10px 20px 10px;
+        border-radius: 5px;
+        color: white;
+      }
+    }
+
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      width: 100%;
+      height: 80%;
+      margin-top: 10px;
+
+      .day {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        padding: 5px;
+        overflow: hidden;
+        position: relative;
+
+        h4 {
+          height: fit-content;
+          margin: 0%;
+        }
+      }
+
+      .day.range {
+        background: rgba(0, 120, 255, 0.15);
+      }
+
+      .today {
+        border-radius: 10px;
+
+        .today-event {
+          background-color: green;
+        }
+      }
+
+      .date {
+        padding: 3px 10px 3px 10px;
+        border-radius: 5px;
+        margin: 0 0 10px 0 !important;
+      }
+
+      .mark {
+        background-color: rgb(0, 0, 0);
+        color: white;
+      }
+
+      .holiday {
+        width: 100%;
+        height: 10px;
+        background-color: rgba(0, 128, 0, 0.49);
+        border-radius: 5px;
+      }
+
+      .event {
+        width: 100%;
+        height: 10px;
+        background-color: #115ff1;
+        border-radius: 5px;
+      }
+
+      .range-note-indicator {
+        position: absolute;
+        bottom: 4px;
+        right: 4px;
+        width: 10px;
+        height: 10px;
+        background: #4a7cff;
+        border-radius: 50%;
+      }
+
+      .emoji {
+        font-size: 20px;
+        line-height: 1;
+        position: absolute;
+        bottom: 5%;
+      }
+    }
+
+    .util-container {
+      position: absolute;
+      bottom: 5%;
+      left: 5%;
+      width: auto;
+      height: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .make-note {
+      width: 120px;
+      height: 50px;
+      border: 1px solid black;
+      border-radius: 25px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-size: 2vw;
+    }
+
+    .add-emoji {
+      width: 50px;
+      height: 50px;
+      border: 1px solid black;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-size: 2vw;
+    }
+  }
+}
+
+.main-calender-box {
+  overflow-y: auto; 
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
+}
+
+.main-calender-box::-webkit-scrollbar {
+  display: none;
+}
+
+@media screen and (max-width: 900px) {
+  .calender-component-container {
+    min-height: 100vh;
+  }
+  .calender-component-wrapper {
+    width: 80%;
+    height: 90%;
+  }
+
+  .main-calender-box .today-date {
+    font-size: 10vw !important;
+  }
+
+  .main-calender-box .full-date {
+    font-size: 0.7rem !important;
+  }
+
+  .main-calender-box .move-left-button {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .main-calender-box .move-right-button {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .main-calender-box .make-note {
+    width: 80px !important;
+    height: 30px !important;
+  }
+
+  .main-calender-box .add-emoji {
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  .month-date-box .day-name {
+    font-size: 0.8rem !important;
+    margin: 0px 5px 0px 5px !important;
+  }
+
+  .month-date-box .day {
+    font-size: 0.8rem !important;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .calender-component-container {
+    min-height: 100vh;
+  }
+
+  .banner-container {
+    height: 40%;
+  }
+
+  .date-show {
+    display: none !important;
+  }
+  .month-date-box {
+    width: 100% !important;
+
+    .day-name {
+      margin: 30px 15px 30px 15px !important;
+    }
+  }
+
+  .banner-container .month-quote {
+    max-width: 200px;
+  }
+
+  .main-calender-box {
+    .month-year-header {
+      font-size: 3.5vw !important;
+    }
+  }
+
+  .main-calender-box {
+    overflow: auto;
+     height: 100% !important;
+    .days {
+      height: 80% !important;
+    }
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .month-date-box .day-name {
+    font-size: 0.8rem !important;
+    margin: 30px 10px 30px 10px !important;
+  }
+  .month-date-box .day {
+    font-size: 0.8rem !important;
+  }
+
+  .main-calender-box {
+    overflow: auto;
+    height: 100% !important;
+    .days {
+      height: 61% !important;
+    }
+  }
+}
+
+.mobile-agenda {
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.agenda-item {
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.agenda-date,
+.agenda-pill {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255,255,255,0.35);
+
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.45);
+
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 10px;
+}
+
+.agenda-date {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 600;
+  font-size: 14px;
+}
+
+
+.agenda-date.holiday {
+  background: rgba(38,171,87,0.28);
+  color: #0f6d37;
+}
+
+
+.agenda-date.event {
+  background: rgba(47,109,246,0.28);
+  color: #1f49a4;
+}
+
+
+.agenda-date.range {
+  background: rgba(123,63,242,0.28);
+  color: #5c33d6;
+}
+
+
+.agenda-pill {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 500;
+}
+
+
+.agenda-pill.holiday {
+  background: rgba(38,171,87,0.12);
+  color: #13763a;
+}
+
+
+.agenda-pill.event {
+  background: rgba(47,109,246,0.12);
+  color: #2457d6;
+}
+
+.agenda-pill.range {
+  background: rgba(123,63,242,0.12);
+  color: #6b3cf0;
+}
+
+
+.agenda-pill:hover,
+.agenda-date:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 14px 28px rgba(0,0,0,0.12),
+    inset 0 1px 0 rgba(255,255,255,0.55);
+}
+
+
+.mobile-agenda {
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+}
+
+.agenda-empty {
+  text-align: center;
+  margin-top: 40px;
+  color: #9a9892;
+}
+
+.display-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .display-mobile {
+    display: flex;
+  }
+
+  .calendar-grid {
+    display: none;
+  }
+}
